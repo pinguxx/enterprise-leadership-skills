@@ -4,6 +4,7 @@ import re
 
 VENDOR_PATTERNS = re.compile(r"(openai|@anthropic-ai|@google/generative-ai|langchain|llamaindex)")
 
+
 def main():
     hits = []
     for root, dirs, files in os.walk("."):
@@ -21,6 +22,7 @@ def main():
     print(f"Proprietary AI SDK references found: {len(hits)}")
     for path, idx, line in hits[:25]:
         print(f"  {path}:{idx} -> {line[:100]}")
+
 
 if __name__ == "__main__":
     main()

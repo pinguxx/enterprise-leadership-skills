@@ -2,6 +2,7 @@
 import subprocess
 import sys
 
+
 def main():
     try:
         log = subprocess.check_output(
@@ -37,6 +38,7 @@ def main():
     print(f"Window: Last {total_commits} commits")
     print(f"Revert / Hotfix Commits: {reverts_or_hotfixes} ({(reverts_or_hotfixes/max(total_commits,1))*100:.1f}%)")
     print(f"Commits Touching Tests:  {test_touches} ({(test_touches/max(total_commits,1))*100:.1f}%)")
+
 
 if __name__ == "__main__":
     main()

@@ -1,30 +1,26 @@
-# Enterprise AI Engineering & Leadership Skills
+# Enterprise Leadership Skills (`pinguxx/enterprise-leadership-skills`)
 
-Portable, vendor-neutral Agent Skills (`agentskills.io` compatible) for **IT Directors, Engineering Managers, Delivery Managers, and Enterprise Architects** scaling AI-assisted engineering across large organizations.
+Portable, vendor-neutral Agent Skills (`SKILL.md` format) and zero-dependency Python audit scripts for IT Directors, Delivery Managers, and Engineering Leaders scaling AI-assisted engineering across enterprise organizations.
 
-Works natively with **Claude Code**, **Gemini CLI**, **GitHub Copilot (VS Code)**, **Cursor**, and **Codex**.
+Compatible with **Claude Code**, **Gemini CLI**, **GitHub Copilot**, **Cursor**, and **Codex**.
 
 ## Installation
 
-Install globally via the standard skills CLI:
+Install the full skill pack globally via `npx`:
 
 ```bash
 npx skills add pinguxx/enterprise-leadership-skills --global
 ```
 
-Or copy the `skills/` directory into your project's `.agents/skills/` (Gemini CLI, Copilot, Cursor, Codex) or `.claude/skills/` (Claude Code).
+Or copy the `skills/` directory into `.agents/skills/` or `.gemini/skills/` inside any repository.
 
 ## Included Skills
 
-| Skill | Focus Area | Deterministic Audit Script |
+| Skill | Purpose | Standalone Script |
 | :--- | :--- | :--- |
-| `delivery-bottleneck-audit` | Identifies PR review queues, lead time stalls, and batch-size drift | `scripts/audit_pr_flow.py` |
-| `ai-governance-gate` | Generates policy-as-code CI gates for AppSec, WCAG, and dependency checks | `scripts/verify_governance_gates.py` |
-| `multi-stack-contract` | Audits cross-framework UI/API fragmentation and generates shared contracts | `scripts/scan_stack_drift.py` |
-| `protocol-lockin-review` | Evaluates agent/model coupling and enforces open protocol boundaries | `scripts/check_vendor_coupling.py` |
-| `ai-roi-scorecard` | Replaces vanity IDE metrics with end-to-end DORA & remediation scorecards | `scripts/compute_delivery_roi.py` |
-| `software-factory-topology` | Maps team ownership boundaries, human-in-the-loop gates, and review routing | `scripts/audit_codeowners.py` |
-
-## License
-
-MIT
+| `delivery-bottleneck-audit` | Audit PR batch sizes, 30-day rework/fix ratios, test-to-code churn, and reviewer concentration | `python3 skills/delivery-bottleneck-audit/scripts/audit_pr_flow.py` |
+| `ai-governance-gate` | Audit repos for `AGENTS.md`, CI workflows, lockfiles, security scanning, and WCAG/contract gates | `python3 skills/ai-governance-gate/scripts/verify_governance_gates.py` |
+| `multi-stack-contract` | Detect multi-framework UI sprawl and enforce shared W3C design tokens & open contracts | `python3 skills/multi-stack-contract/scripts/scan_stack_drift.py` |
+| `protocol-lockin-review` | Locate direct imports of proprietary LLM SDKs and enforce open protocol adapters (MCP/OpenAPI) | `python3 skills/protocol-lockin-review/scripts/check_vendor_coupling.py` |
+| `ai-roi-scorecard` | Compute delivery stability, 30-day rework, and test-touch metrics instead of vanity LOC counts | `python3 skills/ai-roi-scorecard/scripts/compute_delivery_roi.py` |
+| `software-factory-topology` | Audit `CODEOWNERS` coverage and partition paths into fast-track vs. gated architecture lanes | `python3 skills/software-factory-topology/scripts/audit_codeowners.py` |

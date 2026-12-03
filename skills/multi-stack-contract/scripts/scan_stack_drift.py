@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
 import os
-import re
+
 
 def main():
     frameworks = set()
@@ -20,6 +20,7 @@ def main():
     print(f"Detected UI frameworks across workspace: {sorted(frameworks) if frameworks else 'None'}")
     if len(frameworks) > 1:
         print("WARNING: Multi-framework stack detected. Enforce shared design tokens and framework-agnostic contracts.")
+
 
 if __name__ == "__main__":
     main()

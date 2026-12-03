@@ -3,6 +3,7 @@ import os
 
 CANDIDATES = ["CODEOWNERS", ".github/CODEOWNERS", "docs/CODEOWNERS"]
 
+
 def main():
     found = next((p for p in CANDIDATES if os.path.exists(p)), None)
     if not found:
@@ -13,6 +14,7 @@ def main():
     print(f"Found {found} with {len(rules)} ownership rules.")
     for r in rules[:20]:
         print(f"  {r}")
+
 
 if __name__ == "__main__":
     main()
